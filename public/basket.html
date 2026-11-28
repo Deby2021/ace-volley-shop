@@ -1,0 +1,49 @@
+<!DOCTYPE html> <!-- tells the browser this is an HTML5 page -->
+<html lang="en"> <!-- the page language is English -->
+<head>
+  <meta charset="UTF-8"> <!-- use UTF-8 so all characters and emojis work -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page responsive on phones -->
+  <meta name="description" content="Ace Volley Shop - volleyball gear for players in Dublin"> <!-- short description for search engines -->
+  <title>Basket | Ace Volley Shop</title> <!-- text in the browser tab -->
+  <link rel="icon" href="images/icon.svg"> <!-- small icon in the browser tab -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connect the CSS file -->
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a> <!-- accessibility: keyboard users can jump to the content -->
+
+  <header> <!-- top bar of the website -->
+    <nav class="nav" aria-label="Main navigation"> <!-- navigation area -->
+      <a href="index.html" class="logo"> <!-- logo links to the home page -->
+        <img src="images/icon.svg" alt=""> <!-- spinning ball logo (decorative, so alt is empty) -->
+        Ace<span>Volley</span> <!-- shop name; "Volley" is yellow -->
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button> <!-- hamburger button for phones -->
+      <ul class="nav-links"> <!-- list of links -->
+        <li><a href="index.html">Home</a></li> <!-- home page -->
+        <li><a href="index.html#products">Products</a></li> <!-- jump to the products -->
+        <li><a href="login.html" id="login-link">Login</a></li> <!-- login page (hidden when logged in) -->
+        <li><a href="register.html" id="register-link">Register</a></li> <!-- register page (hidden when logged in) -->
+        <li style="display:none"><a href="#" id="logout-link">Logout</a></li> <!-- logout (shown when logged in) -->
+        <li><span id="user-area"></span></li> <!-- shows "Hi, name" -->
+        <li><a href="basket.html" class="basket-link active">🛒 Basket <span id="basket-count">0</span></a></li> <!-- basket with item counter -->
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"> <!-- main content -->
+    <h2 class="section-title">Your Basket 🛒</h2> <!-- page title -->
+    <p class="section-subtitle">Check your products before checkout</p> <!-- subtitle -->
+    <div id="basket-container"></div> <!-- JavaScript puts the basket table here -->
+  </main>
+
+  <footer> <!-- bottom of the page -->
+    <div class="flag-line"></div> <!-- green and yellow line -->
+    <p>&copy; 2026 Ace Volley Shop · CA2 Web Development · CCT College Dublin</p> <!-- copyright text -->
+    <p>Made by Debora Cristina Cabrera de Paula</p> <!-- author -->
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div> <!-- small pop-up message; screen readers read it -->
+  <script src="js/main.js"></script> <!-- shared code: basket, header, toast, animations -->
+  <script src="js/basket.js"></script> <!-- shows the basket, changes quantities, calculates the total -->
+</body>
+</html>

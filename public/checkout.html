@@ -1,0 +1,74 @@
+<!DOCTYPE html> <!-- tells the browser this is an HTML5 page -->
+<html lang="en"> <!-- the page language is English -->
+<head>
+  <meta charset="UTF-8"> <!-- use UTF-8 so all characters and emojis work -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page responsive on phones -->
+  <meta name="description" content="Ace Volley Shop - volleyball gear for players in Dublin"> <!-- short description for search engines -->
+  <title>Checkout | Ace Volley Shop</title> <!-- text in the browser tab -->
+  <link rel="icon" href="images/icon.svg"> <!-- small icon in the browser tab -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connect the CSS file -->
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a> <!-- accessibility: keyboard users can jump to the content -->
+
+  <header> <!-- top bar of the website -->
+    <nav class="nav" aria-label="Main navigation"> <!-- navigation area -->
+      <a href="index.html" class="logo"> <!-- logo links to the home page -->
+        <img src="images/icon.svg" alt=""> <!-- spinning ball logo (decorative, so alt is empty) -->
+        Ace<span>Volley</span> <!-- shop name; "Volley" is yellow -->
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button> <!-- hamburger button for phones -->
+      <ul class="nav-links"> <!-- list of links -->
+        <li><a href="index.html">Home</a></li> <!-- home page -->
+        <li><a href="index.html#products">Products</a></li> <!-- jump to the products -->
+        <li><a href="login.html" id="login-link">Login</a></li> <!-- login page (hidden when logged in) -->
+        <li><a href="register.html" id="register-link">Register</a></li> <!-- register page (hidden when logged in) -->
+        <li style="display:none"><a href="#" id="logout-link">Logout</a></li> <!-- logout (shown when logged in) -->
+        <li><span id="user-area"></span></li> <!-- shows "Hi, name" -->
+        <li><a href="basket.html" class="basket-link">🛒 Basket <span id="basket-count">0</span></a></li> <!-- basket with item counter -->
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"> <!-- main content -->
+    <h2 class="section-title">Checkout</h2> <!-- page title -->
+    <p class="section-subtitle">Simulated payment – no real money is taken</p> <!-- subtitle -->
+    <div id="checkout-area" class="checkout-grid"> <!-- two columns: summary + form -->
+      <section class="form-box"> <!-- order summary box -->
+        <h2>Order summary</h2> <!-- title -->
+        <ul class="order-list" id="order-list"></ul> <!-- JavaScript puts the products here -->
+        <p class="total">Total: <span id="order-total">€0.00</span></p> <!-- total price -->
+      </section>
+      <section class="form-box"> <!-- delivery form box -->
+        <h2>Delivery details</h2> <!-- title -->
+        <form id="checkout-form" novalidate> <!-- checkout form -->
+          <div class="form-group"> <!-- name field -->
+            <label for="full-name">Name</label> <!-- label -->
+            <input type="text" id="full-name" readonly> <!-- filled in by JavaScript, cannot be changed -->
+          </div>
+          <div class="form-group"> <!-- address field -->
+            <label for="address">Delivery address</label> <!-- label -->
+            <textarea id="address" rows="3" placeholder="Street, area, Dublin" required></textarea> <!-- address input -->
+            <span class="error-text" id="address-error"></span> <!-- error message -->
+          </div>
+          <div class="form-group"> <!-- fake card field (only for show) -->
+            <label for="card">Card number (demo)</label> <!-- label -->
+            <input type="text" id="card" value="4242 4242 4242 4242" readonly> <!-- test number; nothing is charged -->
+          </div>
+          <button type="submit" class="btn btn-green">Place order</button> <!-- send the order -->
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer> <!-- bottom of the page -->
+    <div class="flag-line"></div> <!-- green and yellow line -->
+    <p>&copy; 2026 Ace Volley Shop · CA2 Web Development · CCT College Dublin</p> <!-- copyright text -->
+    <p>Made by Debora Cristina Cabrera de Paula</p> <!-- author -->
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div> <!-- small pop-up message; screen readers read it -->
+  <script src="js/main.js"></script> <!-- shared code: basket, header, toast, animations -->
+  <script src="js/checkout.js"></script> <!-- shows the summary and sends the order -->
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html> <!-- tells the browser this is an HTML5 page -->
+<html lang="en"> <!-- the page language is English -->
+<head>
+  <meta charset="UTF-8"> <!-- use UTF-8 so all characters and emojis work -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page responsive on phones -->
+  <meta name="description" content="Ace Volley Shop - volleyball gear for players in Dublin"> <!-- short description for search engines -->
+  <title>Register | Ace Volley Shop</title> <!-- text in the browser tab -->
+  <link rel="icon" href="images/icon.svg"> <!-- small icon in the browser tab -->
+  <link rel="stylesheet" href="css/style.css"> <!-- connect the CSS file -->
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a> <!-- accessibility: keyboard users can jump to the content -->
+
+  <header> <!-- top bar of the website -->
+    <nav class="nav" aria-label="Main navigation"> <!-- navigation area -->
+      <a href="index.html" class="logo"> <!-- logo links to the home page -->
+        <img src="images/icon.svg" alt=""> <!-- spinning ball logo (decorative, so alt is empty) -->
+        Ace<span>Volley</span> <!-- shop name; "Volley" is yellow -->
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button> <!-- hamburger button for phones -->
+      <ul class="nav-links"> <!-- list of links -->
+        <li><a href="index.html">Home</a></li> <!-- home page -->
+        <li><a href="index.html#products">Products</a></li> <!-- jump to the products -->
+        <li><a href="login.html" id="login-link">Login</a></li> <!-- login page (hidden when logged in) -->
+        <li><a href="register.html" class="active" id="register-link">Register</a></li> <!-- register page (hidden when logged in) -->
+        <li style="display:none"><a href="#" id="logout-link">Logout</a></li> <!-- logout (shown when logged in) -->
+        <li><span id="user-area"></span></li> <!-- shows "Hi, name" -->
+        <li><a href="basket.html" class="basket-link">🛒 Basket <span id="basket-count">0</span></a></li> <!-- basket with item counter -->
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main"> <!-- main content -->
+    <div class="form-box reveal"> <!-- white box around the form -->
+      <h2>Create your account</h2> <!-- form title -->
+      <form id="register-form" novalidate> <!-- novalidate: we use our own JavaScript validation -->
+        <div class="form-group"> <!-- name field -->
+          <label for="name">Full name</label> <!-- label linked to the input -->
+          <input type="text" id="name" autocomplete="name" placeholder="e.g. Ana Silva" required> <!-- name input -->
+          <span class="error-text" id="name-error"></span> <!-- error message for name -->
+        </div>
+        <div class="form-group"> <!-- email field -->
+          <label for="email">Email</label> <!-- label -->
+          <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required> <!-- email input -->
+          <span class="error-text" id="email-error"></span> <!-- error message for email -->
+        </div>
+        <div class="form-group"> <!-- password field -->
+          <label for="password">Password</label> <!-- label -->
+          <input type="password" id="password" autocomplete="new-password" placeholder="At least 6 characters" required> <!-- password input (hidden text) -->
+          <span class="error-text" id="password-error"></span> <!-- error message for password -->
+        </div>
+        <div class="form-group"> <!-- confirm password field -->
+          <label for="confirm">Confirm password</label> <!-- label -->
+          <input type="password" id="confirm" autocomplete="new-password" placeholder="Type it again" required> <!-- confirm input -->
+          <span class="error-text" id="confirm-error"></span> <!-- error message for confirm -->
+        </div>
+        <button type="submit" class="btn btn-green">Register</button> <!-- send the form -->
+      </form>
+      <p class="form-switch">Already have an account? <a href="login.html">Log in</a></p> <!-- link to login -->
+    </div>
+  </main>
+
+  <footer> <!-- bottom of the page -->
+    <div class="flag-line"></div> <!-- green and yellow line -->
+    <p>&copy; 2026 Ace Volley Shop · CA2 Web Development · CCT College Dublin</p> <!-- copyright text -->
+    <p>Made by Debora Cristina Cabrera de Paula</p> <!-- author -->
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div> <!-- small pop-up message; screen readers read it -->
+  <script src="js/main.js"></script> <!-- shared code: basket, header, toast, animations -->
+  <script src="js/auth.js"></script> <!-- form validation and register request -->
+</body>
+</html>
