@@ -1,0 +1,773 @@
+/* style.css - all the styles and animations of Ace Volley Shop */
+
+/* ---------- 1. COLOUR VARIABLES (Brazil palette) ---------- */
+:root {
+  --green: #009C3B;        /* primary colour: Brazil green */
+  --green-dark: #007A2E;   /* darker green for hover effects */
+  --yellow: #FFDF00;       /* accent colour: Brazil yellow */
+  --blue: #002776;         /* dark colour: Brazil blue (text, header) */
+  --light: #F7FFF7;        /* page background: very light green */
+  --white: #FFFFFF;        /* white for cards */
+  --red: #D62828;          /* red for error messages */
+  --radius: 16px;          /* rounded corners used everywhere */
+  --shadow: 0 8px 24px rgba(0, 39, 118, 0.12); /* soft blue shadow */
+}
+
+/* ---------- 2. BASIC RESET ---------- */
+* {
+  margin: 0;               /* remove default outside space */
+  padding: 0;              /* remove default inside space */
+  box-sizing: border-box;  /* width includes padding and border */
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif; /* simple, easy-to-read font */
+  background: var(--light);                   /* light green background */
+  color: var(--blue);                         /* blue text */
+  line-height: 1.6;                           /* space between lines */
+  animation: pageIn 0.6s ease;                /* page fades in when it opens */
+}
+
+html {
+  scroll-behavior: smooth;   /* ✏️ NEW: smooth jump to #products and #main */
+  scroll-padding-top: 80px;  /* ✏️ NEW: the sticky header does not cover the title after a jump */
+}
+
+[hidden] {
+  display: none !important;  /* ✏️ NEW: "hidden" always wins, even on elements with display: grid/flex */
+}
+
+img {
+  max-width: 100%;         /* images never get bigger than their box */
+  display: block;          /* remove the small gap under images */
+}
+
+a {
+  color: inherit;          /* links use the same colour as the text */
+  text-decoration: none;   /* no underline */
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);   /* ✏️ NEW: thick blue outline when using the keyboard (Tab) - visible on light backgrounds */
+  outline-offset: 3px;              /* ✏️ NEW: small space between the element and the outline */
+}
+
+header :focus-visible,
+.hero :focus-visible,
+footer :focus-visible {
+  outline-color: var(--yellow);     /* ✏️ NEW: yellow outline on the dark areas (header, banner, footer) */
+}
+
+.skip-link {
+  position: absolute;        /* take it out of the normal flow */
+  left: -999px;              /* hidden off the screen */
+  background: var(--yellow); /* yellow box */
+  padding: 8px 14px;         /* space inside */
+  z-index: 300;              /* above everything */
+}
+
+.skip-link:focus {
+  left: 10px;              /* appears when a keyboard user presses Tab */
+  top: 10px;               /* near the top */
+}
+
+/* ---------- 3. HEADER AND NAVIGATION ---------- */
+header {
+  background: var(--blue);   /* blue bar at the top */
+  color: var(--white);       /* white text */
+  position: sticky;          /* header stays at the top when you scroll */
+  top: 0;                    /* stick to the very top */
+  z-index: 100;              /* stay above other content */
+  box-shadow: var(--shadow); /* shadow under the header */
+}
+
+.nav {
+  max-width: 1100px;               /* limit the width on big screens */
+  margin: 0 auto;                  /* centre the nav */
+  padding: 14px 20px;              /* space inside */
+  display: flex;                   /* put items in a row */
+  align-items: center;             /* centre items vertically */
+  justify-content: space-between;  /* logo left, links right */
+}
+
+.logo {
+  display: flex;           /* logo image and text in a row */
+  align-items: center;     /* centre them vertically */
+  gap: 10px;               /* space between image and text */
+  font-size: 1.4rem;       /* bigger text */
+  font-weight: 800;        /* very bold */
+}
+
+.logo img {
+  width: 38px;                         /* logo size */
+  animation: spin 6s linear infinite;  /* the ball keeps spinning */
+}
+
+.logo span {
+  color: var(--yellow);    /* "Volley" in yellow */
+}
+
+.nav-links {
+  list-style: none;        /* no bullet points */
+  display: flex;           /* links in a row */
+  align-items: center;     /* centre vertically */
+  gap: 22px;               /* space between links */
+}
+
+.nav-links a {
+  position: relative;      /* needed for the underline animation */
+  font-weight: 600;        /* semi-bold */
+  padding: 4px 0;          /* small space above and below */
+}
+
+.nav-links a::after {      /* yellow line under each link */
+  content: '';               /* empty element */
+  position: absolute;        /* place it under the link */
+  left: 0;                   /* start on the left */
+  bottom: 0;                 /* at the bottom */
+  width: 0;                  /* hidden at the start (width 0) */
+  height: 3px;               /* line thickness */
+  background: var(--yellow); /* yellow colour */
+  transition: width 0.3s;    /* animate the width */
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;             /* on hover or active page, the line grows */
+}
+
+.basket-link {
+  display: flex;           /* icon and number in a row */
+  align-items: center;     /* centre vertically */
+  gap: 6px;                /* small space */
+}
+
+#basket-count {
+  background: var(--yellow); /* yellow circle */
+  color: var(--blue);        /* blue number */
+  border-radius: 999px;      /* ✏️ CHANGED: pill shape (round with 1 digit, longer with 2) */
+  padding: 0 6px;            /* ✏️ NEW: space for 2 digits */
+  min-width: 24px;           /* circle size */
+  height: 24px;              /* circle size */
+  display: inline-flex;      /* centre the number */
+  align-items: center;       /* centre vertically */
+  justify-content: center;   /* centre horizontally */
+  font-size: 0.8rem;         /* small number */
+  font-weight: 800;          /* bold */
+}
+
+#basket-count.bump {
+  animation: bump 0.5s ease; /* number jumps when a product is added */
+}
+
+#user-area {
+  font-size: 0.9rem;       /* smaller text for "Hi, name" */
+  color: var(--yellow);    /* yellow text */
+}
+
+.menu-toggle {
+  display: none;           /* hamburger button hidden on big screens */
+  background: none;        /* no background */
+  border: none;            /* no border */
+  color: var(--white);     /* white icon */
+  font-size: 1.8rem;       /* big icon */
+  cursor: pointer;         /* hand cursor */
+}
+
+/* ---------- 4. HERO (big banner on the home page) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--green-dark), #005C26); /* ✏️ CHANGED: two dark greens = good contrast for white and yellow text */
+  color: var(--white);       /* white text */
+  padding: 70px 20px;        /* big space inside */
+  position: relative;        /* needed for the floating shapes */
+  overflow: hidden;          /* hide shapes that go outside */
+}
+
+.hero-content {
+  max-width: 1100px;               /* limit the width */
+  margin: 0 auto;                  /* centre it */
+  display: flex;                   /* text and ball in a row */
+  align-items: center;             /* centre vertically */
+  justify-content: space-between;  /* space between text and ball */
+  gap: 30px;                       /* space between them */
+  position: relative;              /* stay above the shapes */
+  z-index: 1;                      /* above the shapes */
+}
+
+.hero h1 {
+  font-size: 2.8rem;               /* very big title */
+  line-height: 1.2;                /* tight lines */
+  margin-bottom: 14px;             /* space under the title */
+  animation: slideIn 0.8s ease;    /* title slides in from the left */
+}
+
+.hero h1 span {
+  color: var(--yellow);    /* yellow words in the title */
+}
+
+.hero p {
+  font-size: 1.15rem;              /* slightly bigger text */
+  margin-bottom: 24px;             /* space under the text */
+  animation: slideIn 1s ease;      /* text slides in a bit later */
+}
+
+.hero-ball {
+  width: 220px;                                      /* ball size */
+  animation: bounce 1.6s ease-in-out infinite;       /* the ball bounces forever */
+  filter: drop-shadow(0 20px 20px rgba(0,0,0,0.25)); /* shadow under the ball */
+}
+
+.shape {
+  position: absolute;                        /* free position inside the hero */
+  border-radius: 50%;                        /* circles */
+  background: var(--yellow);                 /* yellow */
+  opacity: 0.15;                             /* very transparent */
+  animation: float 8s ease-in-out infinite;  /* move up and down slowly */
+}
+
+.shape.s1 { width: 180px; height: 180px; top: -40px; left: -40px; }                                     /* big circle top-left */
+.shape.s2 { width: 90px; height: 90px; bottom: 20px; left: 45%; animation-delay: 2s; }                  /* middle circle */
+.shape.s3 { width: 130px; height: 130px; top: 30px; right: 8%; animation-delay: 4s; background: var(--blue); } /* blue circle */
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-block;     /* behaves like a box */
+  background: var(--yellow); /* yellow button */
+  color: var(--blue);        /* blue text */
+  border: none;              /* no border */
+  padding: 12px 26px;        /* space inside */
+  border-radius: 50px;       /* pill shape */
+  font-weight: 700;          /* bold text */
+  font-size: 1rem;           /* normal size */
+  cursor: pointer;           /* hand cursor */
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s; /* smooth hover */
+}
+
+.btn:hover {
+  transform: translateY(-3px);                /* button moves up a little */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);  /* bigger shadow */
+}
+
+.btn:active {
+  transform: scale(0.96);    /* button gets smaller when clicked */
+}
+
+.btn-green {
+  background: var(--green-dark); /* ✏️ CHANGED: darker green = 5.5:1 contrast with white text */
+  color: var(--white);       /* white text */
+}
+
+.btn-green:hover {
+  background: var(--blue);       /* ✏️ CHANGED: blue on hover (still good contrast) */
+}
+
+.btn-outline {
+  background: transparent;         /* no fill */
+  border: 2px solid var(--blue);   /* blue border */
+  color: var(--blue);              /* blue text */
+}
+
+.btn-small {
+  padding: 6px 14px;         /* smaller button */
+  font-size: 0.85rem;        /* smaller text */
+}
+
+.btn:disabled {
+  opacity: 0.5;              /* faded when disabled */
+  cursor: not-allowed;       /* "no" cursor */
+  transform: none;           /* no movement */
+}
+
+/* ---------- 6. PAGE SECTIONS ---------- */
+main {
+  max-width: 1100px;         /* limit the width */
+  margin: 0 auto;            /* centre it */
+  padding: 40px 20px;        /* space around */
+  min-height: 60vh;          /* push the footer down */
+}
+
+.section-title {
+  text-align: center;        /* centre the title */
+  font-size: 2rem;           /* big title */
+  margin-bottom: 8px;        /* space under */
+}
+
+.section-subtitle {
+  text-align: center;        /* centre the text */
+  margin-bottom: 32px;       /* space under */
+  opacity: 0.8;              /* a bit lighter */
+}
+
+/* ---------- 7. PRODUCT CARDS ---------- */
+.products-grid {
+  display: grid;                                                /* grid layout */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* as many columns as fit, min 240px */
+  gap: 24px;                                                    /* space between cards */
+}
+
+.card {
+  background: var(--white);      /* white card */
+  border-radius: var(--radius);  /* rounded corners */
+  box-shadow: var(--shadow);     /* soft shadow */
+  overflow: hidden;              /* image follows the rounded corners */
+  display: flex;                 /* content in a column */
+  flex-direction: column;        /* top to bottom */
+  transition: transform 0.3s, box-shadow 0.3s; /* smooth hover */
+}
+
+.card:hover {
+  transform: translateY(-8px) rotate(-0.5deg);   /* card lifts and tilts a little */
+  box-shadow: 0 16px 32px rgba(0, 39, 118, 0.2); /* stronger shadow */
+}
+
+.card img {
+  width: 100%;                 /* full width */
+  aspect-ratio: 1 / 1;         /* ✏️ CHANGED: always a square, like the SVG files */
+  object-fit: contain;         /* ✏️ CHANGED: show the whole image, no cutting */
+  transition: transform 0.4s;  /* smooth zoom */
+}
+
+.card:hover img {
+  transform: scale(1.08);      /* image zooms in on hover */
+}
+
+.card-body {
+  padding: 18px;               /* space inside */
+  display: flex;               /* column layout */
+  flex-direction: column;      /* top to bottom */
+  flex-grow: 1;                /* fill the card height */
+}
+
+.card-body h3 {
+  font-size: 1.15rem;          /* product name size */
+  margin-bottom: 6px;          /* space under */
+}
+
+.card-body p {
+  font-size: 0.92rem;          /* description size */
+  opacity: 0.8;                /* a bit lighter */
+  flex-grow: 1;                /* push the price to the bottom */
+  margin-bottom: 14px;         /* space under */
+}
+
+.card-footer {
+  display: flex;                   /* price and button in a row */
+  justify-content: space-between;  /* price left, button right */
+  align-items: center;             /* centre vertically */
+}
+
+.price {
+  font-size: 1.3rem;           /* big price */
+  font-weight: 800;            /* very bold */
+  color: var(--green);         /* green price */
+}
+
+/* ---------- 8. FORMS (login, register, checkout) ---------- */
+.form-box {
+  max-width: 420px;                    /* narrow box */
+  margin: 0 auto;                      /* centre it */
+  background: var(--white);            /* white box */
+  padding: 34px;                       /* space inside */
+  border-radius: var(--radius);        /* rounded corners */
+  box-shadow: var(--shadow);           /* shadow */
+  border-top: 6px solid var(--yellow); /* yellow line on top */
+}
+
+.form-box h1,
+.form-box h2 {                 /* ✏️ CHANGED: h1 or h2 inside the form box */
+  text-align: center;          /* centre the title */
+  font-size: 1.6rem;           /* ✏️ NEW: same size for h1 and h2 inside the box */
+  margin-bottom: 20px;         /* space under */
+}
+
+.form-group {
+  margin-bottom: 16px;         /* space between fields */
+}
+
+.form-group label {
+  display: block;              /* label on its own line */
+  font-weight: 600;            /* semi-bold */
+  margin-bottom: 6px;          /* space under */
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;                 /* full width */
+  padding: 11px 14px;          /* space inside */
+  border: 2px solid #7A9483;   /* ✏️ CHANGED: darker border, easy to see (3:1 contrast) */
+  border-radius: 10px;         /* rounded */
+  font-size: 1rem;             /* readable text */
+  font-family: inherit;        /* same font as the page */
+  transition: border-color 0.2s, box-shadow 0.2s; /* smooth focus effect */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;                                 /* remove default outline */
+  border-color: var(--green);                    /* green border */
+  box-shadow: 0 0 0 4px rgba(0, 156, 59, 0.15);  /* soft green glow */
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid { /* ✏️ CHANGED: the address (textarea) also turns red */
+  border-color: var(--red);    /* red border when the field is wrong */
+  animation: shake 0.4s;       /* the field shakes */
+}
+
+.error-text {
+  color: var(--red);           /* red text */
+  font-size: 0.85rem;          /* small text */
+  min-height: 1.2em;           /* keep the space even when empty */
+  display: block;              /* own line */
+}
+
+.form-box .btn {
+  width: 100%;                 /* full-width button */
+  margin-top: 8px;             /* space above */
+}
+
+.form-switch {
+  text-align: center;          /* centre the text */
+  margin-top: 16px;            /* space above */
+}
+
+.form-switch a {
+  color: var(--green-dark);    /* ✏️ CHANGED: darker green = good contrast */
+  font-weight: 700;            /* bold */
+  text-decoration: underline;  /* ✏️ NEW: not only colour shows it is a link */
+}
+
+/* ---------- 9. BASKET AND CHECKOUT ---------- */
+.basket-table {
+  width: 100%;                   /* full width */
+  border-collapse: collapse;     /* no double borders */
+  background: var(--white);      /* white table */
+  border-radius: var(--radius);  /* rounded corners */
+  overflow: hidden;              /* keep the rounded corners */
+  box-shadow: var(--shadow);     /* shadow */
+}
+
+.basket-table th {
+  background: var(--blue);     /* ✏️ CHANGED: blue header row (white text has good contrast) */
+  color: var(--white);         /* white text */
+  padding: 14px;               /* space inside */
+  text-align: left;            /* text on the left */
+}
+
+.basket-table td {
+  padding: 14px;                     /* space inside */
+  border-bottom: 1px solid #E6EFE8;  /* line between rows */
+  vertical-align: middle;            /* centre vertically */
+}
+
+.basket-table tr.removing {
+  animation: fadeOut 0.4s forwards;  /* the row fades away when removed */
+}
+
+.basket-product {
+  display: flex;               /* image and name in a row */
+  align-items: center;         /* centre vertically */
+  gap: 12px;                   /* space between */
+}
+
+.basket-product img {
+  width: 56px;                 /* small picture */
+  height: 56px;                /* small picture */
+  border-radius: 10px;         /* rounded */
+}
+
+.qty-box {
+  display: flex;               /* - number + in a row */
+  align-items: center;         /* centre vertically */
+  gap: 8px;                    /* space between */
+}
+
+.qty-btn {
+  width: 36px;                     /* ✏️ CHANGED: bigger, easier to tap on a phone */
+  height: 36px;                    /* ✏️ CHANGED */
+  border-radius: 50%;              /* circle */
+  border: 2px solid var(--green);  /* green border */
+  background: var(--white);        /* white inside */
+  color: var(--green);             /* green sign */
+  font-weight: 800;                /* bold */
+  cursor: pointer;                 /* hand cursor */
+  transition: background 0.2s;     /* smooth hover */
+}
+
+.qty-btn:hover {
+  background: var(--green);    /* fill green on hover */
+  color: var(--white);         /* white sign */
+}
+
+.remove-btn {
+  background: none;            /* no background */
+  border: none;                /* no border */
+  color: var(--red);           /* red text */
+  font-weight: 700;            /* bold */
+  cursor: pointer;             /* hand cursor */
+}
+
+.summary {
+  margin-top: 24px;                /* space above */
+  background: var(--white);        /* white box */
+  padding: 22px;                   /* space inside */
+  border-radius: var(--radius);    /* rounded */
+  box-shadow: var(--shadow);       /* shadow */
+  display: flex;                   /* total and buttons in a row */
+  justify-content: space-between;  /* far apart */
+  align-items: center;             /* centre vertically */
+  flex-wrap: wrap;                 /* go to a new line on small screens */
+  gap: 16px;                       /* space between */
+}
+
+.total {
+  font-size: 1.5rem;           /* big total */
+  font-weight: 800;            /* very bold */
+}
+
+.total span {
+  color: var(--green);         /* total value in green */
+}
+
+.empty-message {
+  text-align: center;            /* centre */
+  padding: 50px 20px;            /* big space */
+  background: var(--white);      /* white box */
+  border-radius: var(--radius);  /* rounded */
+  box-shadow: var(--shadow);     /* shadow */
+}
+
+.empty-message .emoji {
+  font-size: 3rem;                              /* big emoji */
+  display: inline-block;                        /* needed for the animation */
+  animation: bounce 1.4s ease-in-out infinite;  /* emoji bounces */
+}
+
+.checkout-grid {
+  display: grid;                   /* two columns */
+  grid-template-columns: 1fr 1fr;  /* same width */
+  gap: 28px;                       /* space between */
+  align-items: start;              /* align at the top */
+}
+
+.order-list {
+  list-style: none;            /* no bullets */
+  margin-bottom: 12px;         /* space under */
+}
+
+.order-list li {
+  display: flex;                       /* name and price in a row */
+  justify-content: space-between;      /* far apart */
+  gap: 12px;                           /* space between name and price */
+  padding: 10px 0;                     /* space above and below */
+  border-bottom: 1px dashed #CFE3D5;   /* dashed line between items */
+}
+
+.confirmation {
+  text-align: center;            /* centre everything */
+  max-width: 520px;              /* narrow box */
+  margin: 0 auto;                /* centre it */
+  background: var(--white);      /* white box */
+  padding: 40px 30px;            /* space inside */
+  border-radius: var(--radius);  /* rounded */
+  box-shadow: var(--shadow);     /* shadow */
+  animation: popIn 0.6s ease;    /* the box pops in */
+}
+
+.confirmation .check {
+  width: 90px;                 /* green circle size */
+  height: 90px;                /* green circle size */
+  margin: 0 auto 18px;         /* centre and space under */
+  border-radius: 50%;          /* circle */
+  background: var(--green);    /* green */
+  color: var(--white);         /* white tick */
+  font-size: 3rem;             /* big tick */
+  display: flex;               /* centre the tick */
+  align-items: center;         /* centre vertically */
+  justify-content: center;     /* centre horizontally */
+  animation: popIn 0.6s 0.3s both; /* the tick pops in a bit later */
+}
+
+/* ---------- 10. TOAST (small message in the corner) ---------- */
+#toast {
+  position: fixed;                      /* fixed on the screen */
+  bottom: 24px;                         /* near the bottom */
+  right: 24px;                          /* near the right */
+  background: var(--blue);              /* blue box */
+  color: var(--white);                  /* white text */
+  padding: 14px 22px;                   /* space inside */
+  border-radius: 12px;                  /* rounded */
+  border-left: 6px solid var(--yellow); /* yellow line on the left */
+  box-shadow: var(--shadow);            /* shadow */
+  transform: translateX(150%);          /* hidden outside the screen */
+  transition: transform 0.4s ease;      /* slide animation */
+  z-index: 200;                         /* above everything */
+}
+
+#toast.show {
+  transform: translateX(0);    /* slide into the screen */
+}
+
+#toast.error {
+  border-left-color: var(--red); /* red line for errors */
+}
+
+/* ---------- 11. SCROLL REVEAL ---------- */
+/* ✏️ CHANGED: ".js" = only hide when JavaScript is working (progressive enhancement) */
+.js .reveal {
+  opacity: 0;                               /* invisible at the start */
+  transform: translateY(40px);              /* 40px lower */
+  transition: opacity 0.7s, transform 0.7s; /* smooth change */
+}
+
+.js .reveal.visible {
+  opacity: 1;                  /* visible */
+  transform: translateY(0);    /* back to the normal place */
+}
+
+/* ---------- 12. CONFETTI (after the order) ---------- */
+.confetti {
+  position: fixed;                  /* on top of the page */
+  top: -10px;                       /* start above the screen */
+  width: 10px;                      /* small piece */
+  height: 16px;                     /* small piece */
+  z-index: 300;                     /* above everything */
+  animation: fall linear forwards;  /* falls down (duration set in JS) */
+}
+
+/* ---------- 13. FOOTER ---------- */
+footer {
+  background: var(--blue);     /* blue footer */
+  color: var(--white);         /* white text */
+  text-align: center;          /* centre */
+  padding: 24px 20px;          /* space inside */
+  margin-top: 40px;            /* space above */
+}
+
+footer .flag-line {
+  height: 6px;                 /* thin coloured line */
+  background: linear-gradient(90deg, var(--green) 33%, var(--yellow) 33% 66%, var(--green) 66%); /* green-yellow-green */
+  margin: -24px -20px 18px;    /* stretch to the edges at the top */
+}
+
+/* ---------- 14. KEYFRAMES (the animations) ---------- */
+@keyframes pageIn {
+  from { opacity: 0; }         /* start invisible */
+  to   { opacity: 1; }         /* end visible */
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }  /* turn one full circle */
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }      /* on the ground */
+  50%      { transform: translateY(-30px); }  /* up in the air */
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }        /* normal */
+  50%      { transform: translateY(-25px) scale(1.1); }  /* up and bigger */
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-40px); }  /* start on the left, invisible */
+  to   { opacity: 1; transform: translateX(0); }      /* end in place, visible */
+}
+
+@keyframes bump {
+  0%   { transform: scale(1); }    /* normal */
+  40%  { transform: scale(1.5); }  /* bigger */
+  100% { transform: scale(1); }    /* back to normal */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }     /* centre */
+  25%      { transform: translateX(-6px); }  /* left */
+  75%      { transform: translateX(6px); }   /* right */
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(60px); }  /* disappear to the right */
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.5); }   /* small and invisible */
+  70%  { opacity: 1; transform: scale(1.08); }  /* a little too big */
+  100% { transform: scale(1); }                 /* normal size */
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }  /* fall to the bottom while turning */
+}
+
+/* ---------- 15. RESPONSIVE (tablets and phones) ---------- */
+@media (max-width: 800px) {          /* screens smaller than 800px */
+  .menu-toggle {
+    display: block;                  /* show the hamburger button */
+  }
+
+  .nav-links {
+    position: absolute;              /* menu under the header */
+    top: 100%;                       /* right under the header */
+    left: 0;                         /* full width */
+    right: 0;                        /* full width */
+    background: var(--blue);         /* blue menu */
+    flex-direction: column;          /* links in a column */
+    padding: 0 20px;                 /* side space */
+    max-height: 0;                   /* closed (height 0) */
+    overflow: hidden;                /* hide the links when closed */
+    visibility: hidden;              /* ✏️ NEW: closed links cannot be reached with Tab */
+    transition: max-height 0.4s, padding 0.4s, visibility 0.4s; /* open/close animation */
+  }
+
+  .nav-links.open {
+    max-height: 400px;               /* open the menu */
+    visibility: visible;             /* ✏️ NEW: links can be used again */
+    padding: 16px 20px;              /* space inside when open */
+  }
+
+  .hero-content {
+    flex-direction: column;          /* text above the ball */
+    text-align: center;              /* centre the text */
+  }
+
+  .hero h1 {
+    font-size: 2rem;                 /* smaller title */
+  }
+
+  .hero-ball {
+    width: 150px;                    /* smaller ball */
+  }
+
+  .checkout-grid {
+    grid-template-columns: 1fr;      /* one column */
+  }
+
+  .table-wrap {
+    overflow-x: auto;                /* ✏️ NEW: the table scrolls sideways instead of breaking the page */
+  }
+
+  .basket-table th:nth-child(2),
+  .basket-table td:nth-child(2) {
+    display: none;                   /* hide the "Price" column on phones */
+  }
+}
+
+/* Respect users who do not want animations (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {          /* ✏️ CHANGED: also the ::after underline of the links */
+    animation: none !important;      /* turn off animations */
+    transition: none !important;     /* turn off transitions */
+  }
+  html {
+    scroll-behavior: auto;           /* ✏️ NEW: jump without the smooth scroll */
+  }
+  .confetti {
+    display: none;                   /* ✏️ NEW: without animation the confetti would stay stuck on the screen */
+  }
+  .js .reveal {                      /* ✏️ CHANGED: same selector as above */
+    opacity: 1;                      /* show content straight away */
+    transform: none;                 /* no movement */
+  }
+}
