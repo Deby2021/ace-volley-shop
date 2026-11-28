@@ -8,3 +8,6 @@ db/shop.db
 
 # hidden file that macOS creates in every folder
 .DS_Store
+
+# cookie file created by curl tests
+cookie.txt
