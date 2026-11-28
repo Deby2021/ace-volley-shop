@@ -1,9 +1,10 @@
 # .gitignore - files and folders that Git must NOT send to GitHub
-node
-_
-modules/ # libraries downloaded by npm (very big; "npm install"
-creates them again)
-db/shop.db # the database file (the app creates it again automatically)
-.DS
-_
-Store # hidden file that macOS creates in every folder
+
+# libraries downloaded by npm (very big; "npm install" creates them again)
+node_modules/
+
+# the database file (the app creates it again automatically)
+db/shop.db
+
+# hidden file that macOS creates in every folder
+.DS_Store
