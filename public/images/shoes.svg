@@ -1,0 +1,8 @@
+<!-- shoes.svg: picture of a sports shoe -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#FFF9D6"/> <!-- light yellow background -->
+  <path d="M25 125 L40 75 L80 80 L100 105 L170 115 C182 118 182 140 170 140 L30 140 Z" fill="#009C3B" stroke="#002776" stroke-width="4"/> <!-- shoe body -->
+  <rect x="25" y="138" width="152" height="14" rx="6" fill="#002776"/> <!-- sole -->
+  <path d="M60 85 L70 105 M72 87 L82 106 M84 92 L92 108" stroke="#FFDF00" stroke-width="4"/> <!-- laces -->
+  <path d="M110 110 L160 120" stroke="#FFDF00" stroke-width="6" stroke-linecap="round"/> <!-- yellow stripe -->
+</svg>

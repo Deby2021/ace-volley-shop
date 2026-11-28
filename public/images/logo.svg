@@ -1,0 +1,5 @@
+<!-- logo.svg: small shop logo (a ball) used as the browser tab icon -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="45" fill="#FFDF00" stroke="#002776" stroke-width="6"/> <!-- ball -->
+  <path d="M50 5 C30 35 30 65 50 95 M8 40 C40 48 70 40 92 30 M12 72 C40 60 70 62 93 72" fill="none" stroke="#009C3B" stroke-width="6"/> <!-- seams -->
+</svg>

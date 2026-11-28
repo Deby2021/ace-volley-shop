@@ -1,0 +1,6 @@
+<!-- jersey.svg: picture of a team jersey -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#E8F7EC"/> <!-- light green background -->
+  <path d="M70 35 L45 45 L20 80 L45 95 L55 80 L55 170 L145 170 L145 80 L155 95 L180 80 L155 45 L130 35 C125 50 75 50 70 35 Z" fill="#FFDF00" stroke="#009C3B" stroke-width="5"/> <!-- shirt -->
+  <text x="100" y="135" font-family="Arial" font-size="48" font-weight="bold" text-anchor="middle" fill="#009C3B">10</text> <!-- shirt number -->
+</svg>

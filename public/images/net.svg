@@ -1,0 +1,9 @@
+<!-- net.svg: picture of a volleyball net -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#E6ECF7"/> <!-- light blue background -->
+  <rect x="25" y="40" width="8" height="140" fill="#002776"/> <!-- left pole -->
+  <rect x="167" y="40" width="8" height="140" fill="#002776"/> <!-- right pole -->
+  <rect x="33" y="50" width="134" height="60" fill="none" stroke="#009C3B" stroke-width="3"/> <!-- net border -->
+  <path d="M50 50 V110 M67 50 V110 M84 50 V110 M100 50 V110 M117 50 V110 M134 50 V110 M150 50 V110 M33 65 H167 M33 80 H167 M33 95 H167" stroke="#009C3B" stroke-width="2"/> <!-- net squares -->
+  <rect x="33" y="46" width="134" height="7" fill="#FFDF00"/> <!-- yellow top band -->
+</svg>

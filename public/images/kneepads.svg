@@ -1,0 +1,10 @@
+<!-- kneepads.svg: picture of a pair of knee pads -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#E6ECF7"/> <!-- light blue background -->
+  <rect x="35" y="45" width="55" height="110" rx="22" fill="#002776"/> <!-- left knee pad -->
+  <rect x="110" y="45" width="55" height="110" rx="22" fill="#002776"/> <!-- right knee pad -->
+  <ellipse cx="62" cy="100" rx="18" ry="26" fill="#FFDF00"/> <!-- left foam -->
+  <ellipse cx="137" cy="100" rx="18" ry="26" fill="#FFDF00"/> <!-- right foam -->
+  <rect x="35" y="58" width="55" height="6" fill="#009C3B"/> <!-- left green band -->
+  <rect x="110" y="58" width="55" height="6" fill="#009C3B"/> <!-- right green band -->
+</svg>
