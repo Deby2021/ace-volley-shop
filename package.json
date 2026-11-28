@@ -1,0 +1,20 @@
+{
+  "name": "ace-volley-shop",
+  "version": "1.0.0",
+  "description": "CA2 Web Development - simple e-commerce website (Node.js,Express, SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "keywords": [],
+  "author": "Debora Cristina Cabrera de Paula",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
