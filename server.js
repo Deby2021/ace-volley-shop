@@ -5,6 +5,7 @@ const express = require('express');          // import Express (web framework fo
 const session = require('express-session');  // import sessions (to remember who is logged in)
 const path = require('path');                // import Node's "path" tool
 const authRoutes = require('./routes/auth');   // routes for register / login / logout
+const productRoutes = require('./routes/products');   // routes for products
 
 const app = express();   // create the Express application
 const PORT = 3000;       // the server will run on port 3000
@@ -22,6 +23,7 @@ app.use(session({                       // turn on sessions
 
 // ---------- API routes ----------
 app.use('/api', authRoutes);                   // /api/register, /api/login, /api/logout, /api/me
+app.use('/api/products', productRoutes);   // /api/products and /api/products/:id
 app.use('/api', (req, res) => res.status(404).json({ error: 'Route not found.' }));  // any other /api route -> 404
 
 // ---------- Error handler ----------
